@@ -1,0 +1,39 @@
+<%- include("../../layouts/main-top.ejs") %>
+
+<div>
+  <form action="/admin/article/<%= article.id %>" method="post">
+    <input type="hidden" value="PUT" name="_method" />
+
+    <div class="space-y-5">
+      <div>
+        <label for="title" class="block mb-1">Title</label>
+        <input
+          id="title"
+          type="text"
+          name="title"
+          class="border rounded px-2 py-1 w-[50%]"
+          value="<%= article.title %>"
+        />
+      </div>
+
+      <div>
+        <label for="text" class="block mb-1">Text</label>
+        <textarea
+          id="text"
+          name="text"
+          rows="6"
+          class="border rounded px-2 py-1 w-[50%]"
+        ><%= article.text %></textarea>
+      </div>
+
+      <button
+        type="submit"
+        class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+      >
+        Submit
+      </button>
+    </div>
+  </form>
+</div>
+
+<%- include("../../layouts/main-bottom.ejs") %>
